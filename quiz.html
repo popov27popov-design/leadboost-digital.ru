@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квиз — LeadBoost.ai</title>
+  <meta name="description" content="Ответьте на несколько вопросов, чтобы мы могли подготовить персональное предложение по AI‑маркетингу.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-step { display:none; }
+    .quiz-step.active { display:block; }
+    .quiz-nav { margin-top:20px; display:flex; justify-content:space-between; }
+    .progress { text-align:center; margin-bottom:20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="logo"><a href="index.html" style="color:#fff;">LeadBoost.ai</a></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="audit.html">Бесплатный аудит</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2>Квиз для оценки потребностей</h2>
+      <p style="text-align:center;max-width:700px;margin:0 auto 20px;">Ответьте на несколько вопросов — и мы подготовим персональный план увеличения лидов и оптимизации маркетинга.</p>
+      <form id="quizForm" style="max-width:600px;margin:0 auto;">
+        <div class="progress" id="progress">Шаг 1 из 4</div>
+        <div class="quiz-step active" data-step="1">
+          <label style="display:block;margin-bottom:10px;">Сколько сотрудников в вашей компании?</label>
+          <select name="employees" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;">
+            <option value="<10">Меньше 10</option>
+            <option value="10-30">10–30</option>
+            <option value="30-50">30–50</option>
+            <option value=">50">Более 50</option>
+          </select>
+        </div>
+        <div class="quiz-step" data-step="2">
+          <label style="display:block;margin-bottom:10px;">Каков ваш ежемесячный маркетинговый бюджет?</label>
+          <select name="budget" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;">
+            <option value="<1000">Меньше €1 000</option>
+            <option value="1000-3000">€1 000–3 000</option>
+            <option value="3000-10000">€3 000–10 000</option>
+            <option value=">10000">Более €10 000</option>
+          </select>
+        </div>
+        <div class="quiz-step" data-step="3">
+          <label style="display:block;margin-bottom:10px;">Основные цели вашего маркетинга:</label>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label><input type="checkbox" name="goals" value="leads"> Увеличить количество лидов</label>
+            <label><input type="checkbox" name="goals" value="cpl"> Снизить стоимость лида</label>
+            <label><input type="checkbox" name="goals" value="automation"> Автоматизировать процессы</label>
+            <label><input type="checkbox" name="goals" value="other"> Другое</label>
+          </div>
+        </div>
+        <div class="quiz-step" data-step="4">
+          <label for="q-name" style="display:block;margin-bottom:5px;">Ваше имя</label>
+          <input type="text" id="q-name" name="q-name" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;">
+          <label for="q-email" style="display:block;margin:10px 0 5px;">Email</label>
+          <input type="email" id="q-email" name="q-email" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;">
+          <label for="q-phone" style="display:block;margin:10px 0 5px;">Телефон</label>
+          <input type="tel" id="q-phone" name="q-phone" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;">
+        </div>
+        <div class="quiz-nav">
+          <button type="button" id="prevBtn" class="btn secondary" onclick="nextPrev(-1)">Назад</button>
+          <button type="button" id="nextBtn" class="btn" onclick="nextPrev(1)">Далее</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;">
+      <p>&copy; 2026 LeadBoost.ai.</p>
+      <p><a href="mailto:info@leadboost.ai">info@leadboost.ai</a> | <a href="tel:+31000000000">+31 00 000 0000</a></p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+  const quizForm = document.getElementById('quizForm');
+  const steps = document.querySelectorAll('.quiz-step');
+  const progress = document.getElementById('progress');
+  let currentStep = 0;
+
+  function showStep(n) {
+    steps.forEach((step, index) => {
+      step.classList.toggle('active', index === n);
+    });
+    // Update progress text
+    progress.textContent = `Шаг ${n + 1} из ${steps.length}`;
+    // Hide prev button on first step
+    document.getElementById('prevBtn').style.display = n === 0 ? 'none' : 'inline-block';
+    // Change next button text on last step
+    document.getElementById('nextBtn').textContent = n === steps.length - 1 ? 'Отправить' : 'Далее';
+  }
+
+  function nextPrev(direction) {
+    // Validate current step when going forward
+    if (direction === 1) {
+      // If last step, submit
+      if (currentStep === steps.length - 1) {
+        handleQuizSubmit();
+        return;
+      }
+    }
+    currentStep += direction;
+    if (currentStep < 0) currentStep = 0;
+    if (currentStep > steps.length - 1) currentStep = steps.length - 1;
+    showStep(currentStep);
+  }
+
+  function handleQuizSubmit() {
+    alert('Спасибо! Мы получили ваши ответы и скоро свяжемся с вами.');
+    quizForm.reset();
+    // Reset to first step
+    currentStep = 0;
+    showStep(currentStep);
+  }
+
+  // Initialize
+  showStep(0);
+  </script>
+</body>
+</html>

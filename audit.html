@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бесплатный аудит — LeadBoost.ai</title>
+  <meta name="description" content="Получите бесплатный аудит AI Ready & Marketing и узнайте, как увеличить количество лидов на 30 %.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="logo"><a href="index.html" style="color:#fff;">LeadBoost.ai</a></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="audit.html">Бесплатный аудит</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2>Бесплатный аудит «AI Ready & Marketing»</h2>
+      <p style="max-width:800px;margin:0 auto 20px;text-align:center;">Заполните короткую форму, и наша команда подготовит индивидуальный план развития вашего цифрового маркетинга. Аудит включает анализ сайта, SEO, рекламы и готовность к AI‑автоматизации. Результат — отчёт и 30‑минутная консультация.</p>
+      <form style="max-width:600px;margin:0 auto;" onsubmit="return handleAuditSubmit(event)">
+        <div style="margin-bottom:15px;">
+          <label for="company" style="display:block;margin-bottom:5px;">Название компании</label>
+          <input type="text" id="company" name="company" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;">
+        </div>
+        <div style="margin-bottom:15px;">
+          <label for="website" style="display:block;margin-bottom:5px;">Сайт компании</label>
+          <input type="url" id="website" name="website" required placeholder="https://" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;">
+        </div>
+        <div style="margin-bottom:15px;">
+          <label for="email" style="display:block;margin-bottom:5px;">Email</label>
+          <input type="email" id="audit_email" name="audit_email" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;">
+        </div>
+        <div style="margin-bottom:15px;">
+          <label for="phone" style="display:block;margin-bottom:5px;">Телефон</label>
+          <input type="tel" id="audit_phone" name="audit_phone" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;">
+        </div>
+        <div style="margin-bottom:15px;">
+          <label for="goals" style="display:block;margin-bottom:5px;">Ваши основные цели (увеличить продажи, снизить стоимость лида, выйти на новые рынки и т.д.)</label>
+          <textarea id="goals" name="goals" rows="4" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;"></textarea>
+        </div>
+        <button type="submit" class="btn">Запросить аудит</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;">
+      <p>&copy; 2026 LeadBoost.ai.</p>
+      <p><a href="mailto:info@leadboost.ai">info@leadboost.ai</a> | <a href="tel:+31000000000">+31 00 000 0000</a></p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+  function handleAuditSubmit(event) {
+    event.preventDefault();
+    alert('Спасибо за ваш запрос! Мы подготовим аудит и свяжемся с вами.');
+    event.target.reset();
+    return false;
+  }
+  </script>
+</body>
+</html>
